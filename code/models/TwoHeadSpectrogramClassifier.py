@@ -12,6 +12,7 @@ class TwoHeadSpectrogramClassifier(nn.Module):
         num_classes: int,
         head_dim: int = 512,
         freeze_backbone: bool = False,
+        pretrained: bool = True,
     ):
         super().__init__()
 
@@ -23,7 +24,7 @@ class TwoHeadSpectrogramClassifier(nn.Module):
         self.freeze_backbone = freeze_backbone
         self.feature_extractor = timm.create_model(
             model_name=backbone_name,
-            pretrained=True,
+            pretrained=pretrained,
             num_classes=0,
             global_pool="avg",
         )
