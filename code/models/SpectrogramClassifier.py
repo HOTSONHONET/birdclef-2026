@@ -6,12 +6,12 @@ import torch
 
 
 class SpectrogramClassifier(nn.Module):
-    def __init__(self, backbone_name: str, spec_cfg, num_classes: int, freeze_backbone: bool = False):
+    def __init__(self, backbone_name: str, spec_cfg, num_classes: int, freeze_backbone: bool = False, pretrained: bool = False):
         super().__init__()
 
         self.feature_extractor = timm.create_model(
             model_name=backbone_name,
-            pretrained=True,
+            pretrained=pretrained,
             num_classes=0,
             global_pool="avg",
         )
